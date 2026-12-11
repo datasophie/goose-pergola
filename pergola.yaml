@@ -1,0 +1,33 @@
+version: v1
+
+components:
+- name: goose
+  docker:
+    image: ghcr.io/aaif-goose/goose:1.63.0
+  args:
+  - serve
+  - --platform
+  - desktop
+  - --enable-scheduler
+  - --host
+  - 0.0.0.0
+  - --port
+  - "3284"
+  user: "1000:1000"
+  ports:
+  - 3284
+  ingresses:
+  - host: web
+    path: /
+    port: 3284
+  storage:
+  - name: home
+    path: /home/goose
+    size: 20Gi
+  env:
+  # goose serve refuses to start without it, clients send it as X-Secret-Key
+  - name: GOOSE_SERVER__SECRET_KEY
+    config-ref: GOOSE_SERVER__SECRET_KEY
+  # no system keyring in the container, so goose stores provider keys in ~/.config/goose/secrets.yaml
+  - name: GOOSE_DISABLE_KEYRING
+    value: "1"
