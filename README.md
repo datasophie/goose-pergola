@@ -107,11 +107,12 @@ The CLI uses the same provider settings and sessions as goose Desktop. You can a
 Create scheduled recipes in goose Desktop, not with `goose schedule add` here. The goose server reads its schedules only at start, so it does not run a schedule the CLI adds, and it overwrites that schedule when it saves its own.
 See [goose documentation](https://goose-docs.ai/docs/guides/goose-cli-commands) for further CLI options and details.
 
-goose writes its logs to files in `/home/goose/.local/state/goose/logs`, not to the Stage logs. Every `goose` command you run creates its own log file there. Follow the log of the goose server with:
+Follow the log of the goose server with:
 ```sh
-pergola exec goose -p $PROJECT_ID -s dev -- \
-  sh -c 'tail -f "$(ls -t $(grep -l "Starting ACP server" /home/goose/.local/state/goose/logs/cli/*/*.log) | head -1)"'
+pergola logs component goose -p $PROJECT_ID -s dev --follow
 ```
+
+The [pergola.yaml](pergola.yaml) sets `OTEL_LOGS_EXPORTER`, so goose prints each log record to the Stage logs as a block of lines. goose also keeps its log files in `/home/goose/.local/state/goose/logs`.
 
 **Any command you run is executed seamlessly *inside* the Stage, not on your local machine.**
 

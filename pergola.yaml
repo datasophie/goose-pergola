@@ -31,3 +31,6 @@ components:
   # no system keyring in the container, so goose stores provider keys in ~/.config/goose/secrets.yaml
   - name: GOOSE_DISABLE_KEYRING
     value: "1"
+  # goose writes its own log only to files, this also prints the log records to stdout for the Stage logs
+  - name: OTEL_LOGS_EXPORTER
+    value: console
