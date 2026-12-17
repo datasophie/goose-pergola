@@ -23,7 +23,7 @@ components:
   storage:
   - name: home
     path: /home/goose
-    size: 20Gi
+    size: 8Gi
   env:
   # goose serve refuses to start without it, clients send it as X-Secret-Key
   - name: GOOSE_SERVER__SECRET_KEY
